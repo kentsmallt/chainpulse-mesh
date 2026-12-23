@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ChainPulse Mesh — Open Agentic Web multi-agent crypto regime & on-chain risk observatory running 7-timeframe Adaptive MACD + Wilder ADX directly in the browser.">
+    <title>ChainPulse Mesh · Open Agentic Web Market Observatory</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">ChainPulse <span>Mesh</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#observatory">Observatory</a>
+        <a href="#assistant">Multi-Agent Desk</a>
+        <a href="#federation">Peer Linking</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-meta">
+          <span class="pill pill-spec">OPEN AGENTIC WEB · MVP 0.3</span>
+          <span id="data-source-badge" class="pill pill-snap">LOADING...</span>
+        </div>
+        <h1 id="hero-title">Multi-Agent Crypto Regime &amp; Risk Observatory</h1>
+        <p class="hero-sub">
+          Four cooperating browser-native AI agents running <strong>7-timeframe Adaptive MACD + Wilder ADX</strong>,
+          DeFi liquidity telemetry, and adversarial risk audits directly in your tab — zero backend, BYOK inference,
+          and peer-callable by any other agentic website.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="btn-refresh-live" class="btn-primary">Refresh Live Telemetry</button>
+          <a href="#assistant" class="btn-ghost">Open 4-Agent Desk ↓</a>
+        </div>
+      </section>
+
+      <section id="observatory" class="observatory" aria-labelledby="obs-heading">
+        <h2 id="obs-heading">Live 7-Timeframe Regime Matrix</h2>
+        <div id="regime-grid" class="asset-grid"></div>
+        <div class="split-panels">
+          <div id="timeframe-detail" class="panel"></div>
+          <div class="side-stack">
+            <div id="sentiment-panel" class="panel"></div>
+            <div id="risk-panel" class="panel"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant-section" aria-labelledby="assistant-heading">
+        <div class="panel-header">
+          <h2 id="assistant-heading">4-Agent Browser Desk (BYOK)</h2>
+          <span class="agent-pills">
+            <span>chainpulse_desk</span>
+            <span>regime_quant_analyst</span>
+            <span>liquidity_sentiment_analyst</span>
+            <span>risk_devil_advocate</span>
+          </span>
+        </div>
+        <p id="assistant-status" class="status-line">Booting Open Agentic Web browser runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="federation" class="federation panel" aria-labelledby="fed-heading">
+        <h2 id="fed-heading">Call ChainPulse Mesh From Any Agentic Website</h2>
+        <p>
+          ChainPulse Mesh publishes a data-only Neuro SAN network definition and a read-only action bridge.
+          Any other Open Agentic Web site can inspect our manifest or call our 5 read-only telemetry tools with visitor consent.
+        </p>
+        <div class="artifact-links">
+          <a href="./agent-manifest.json"><code>./agent-manifest.json</code></a>
+          <a href="./chainpulse_mesh.network.json"><code>./chainpulse_mesh.network.json</code></a>
+          <a href="./.well-known/nsdeploy.json"><code>./.well-known/nsdeploy.json</code></a>
+          <a href="./bridge/action-bridge.html"><code>./bridge/action-bridge.html</code></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      ChainPulse Mesh · Built for the Open Agentic Web Challenge · Strictly read-only informational telemetry, not financial advice.
+    </footer>
+  </body>
+</html>

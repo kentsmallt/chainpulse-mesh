@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "chainpulse_mesh",
+  "front_man": "chainpulse_desk",
+  "available": false,
+  "reason": "Static client-side bundle; public read-only capabilities are exposed via the Open Agentic Web action bridge."
+}

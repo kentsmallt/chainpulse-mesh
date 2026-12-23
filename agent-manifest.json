@@ -1,0 +1,83 @@
+{
+  "brand": "ChainPulse Mesh",
+  "networks": [
+    {
+      "name": "chainpulse_mesh",
+      "front_man": "chainpulse_desk",
+      "hocon": "./chainpulse_mesh.network.json",
+      "description": "Multi-agent crypto market regime & on-chain risk observatory running 7-timeframe Adaptive MACD + Wilder ADX, DeFi liquidity checks, and adversarial risk audits directly in the browser.",
+      "tags": [
+        "agentified-website",
+        "crypto-telemetry",
+        "multi-agent",
+        "quant"
+      ],
+      "sample_queries": [
+        "Scan BTCUSDT across all 7 timeframes and tell me which timeframes are bullish vs bearish.",
+        "Compare BTCUSDT, ETHUSDT, and SOLUSDT regime strength right now.",
+        "Check current Fear & Greed sentiment and top DeFi protocol TVL.",
+        "Run an adversarial risk audit on a LONG BTCUSDT thesis right now.",
+        "Give me a full desk snapshot with regime alignment and whipsaw warnings."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs strictly read-only market telemetry actions locally in the browser and exposes public read-only telemetry to calling peer agent sites via the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "chainpulse_mesh",
+    "front_man": "chainpulse_desk",
+    "available": false,
+    "reason": "Static client-side bundle; public read-only capabilities are exposed via the Open Agentic Web action bridge."
+  },
+  "theme": {
+    "primary": "#00d4aa"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "chainpulse_mesh",
+        "front_man": "chainpulse_desk",
+        "aliases": [
+          "chainpulse_mesh",
+          "chainpulse_desk"
+        ],
+        "url": "chainpulse_mesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_snapshot",
+      "scan_asset_regime",
+      "compare_assets_regime",
+      "get_sentiment_and_liquidity",
+      "audit_regime_risk"
+    ]
+  }
+}
